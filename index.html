@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanuel Tekeba — Data Dashboards &amp; Fast Web Tools</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 64px 0 44px; border-bottom: 1px solid var(--border);
+    }
+    .tag {
+      display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem;
+      background: rgba(16,185,129,0.12); color: var(--green); font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 660px; font-size: 1.05rem; margin-bottom: 24px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 9px; font-weight: 600;
+      text-decoration: none; font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.4rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+    .demo-link { color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .demo-link:hover { text-decoration: underline; }
+    footer { padding: 36px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">Available for Fast 48–72h Turnaround Projects</div>
+      <h1>Automated Data Dashboards &amp; Fast Websites (Zero Monthly Hosting Fees)</h1>
+      <p class="lead">
+        I help small businesses, agencies, and creators turn messy spreadsheets into clean KPI dashboards—and launch fast, mobile-ready websites &amp; interactive calculators hosted for $0/month.
+      </p>
+      <div class="btn-row">
+        <a href="#demos" class="btn btn-primary">View Live Demos</a>
+        <a href="#contact" class="btn btn-ghost">Request a Build</a>
+      </div>
+    </header>
+
+    <section id="demos">
+      <h2>Live Interactive Demos</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>1. PulseBI — CSV &amp; Sales Dashboard</h3>
+            <p>Upload any CSV and get instant revenue, profit margin, category breakdowns, and clean export. Built for founders tired of manual spreadsheet reporting.</p>
+          </div>
+          <a href="./demos/sales-dashboard/index.html" class="demo-link">Open Live Demo &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>2. Interactive ROI &amp; Savings Calculator</h3>
+            <p>Custom lead-gen calculator widget that lets website visitors calculate their ROI in real time—boosting conversions for agencies and SaaS.</p>
+          </div>
+          <a href="./demos/roi-calculator/index.html" class="demo-link">Open Live Demo &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>3. Northstar — 1-Page Business Site</h3>
+            <p>Clean, ultra-fast responsive landing page with FAQ accordion and zero monthly hosting costs (GitHub Pages / Cloudflare Pages).</p>
+          </div>
+          <a href="./demos/studio-landing/index.html" class="demo-link">Open Live Demo &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Simple Fixed-Price Packages</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Data Cleaning &amp; KPI Dashboard</h3>
+            <div class="price">$75 – $150</div>
+            <p>Clean messy CSV/Excel files, automate formulas, and build a clear Google Sheets, Excel, or interactive HTML dashboard. Delivered in 48 hours.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Fast 1-Page Site or Calculator</h3>
+            <div class="price">$100 – $250</div>
+            <p>Mobile-responsive landing page or custom interactive web calculator deployed free on GitHub Pages or Cloudflare Pages. Delivered in 72 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:none;">
+      <h2>Start a Project</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        Send a quick note with what you need built. Payments accepted via <strong>Payoneer (Card / ACH)</strong> or <strong>Fiverr</strong>.
+      </p>
+      <a href="mailto:amanusatekeba@gmail.com?subject=Project%20Inquiry%20(Dashboard%20/%20Website)" class="btn btn-primary">
+        Email Me About Your Project
+      </a>
+      <p style="color:var(--muted); font-size:0.85rem; margin-top:10px;">
+        Direct email: <a href="mailto:amanusatekeba@gmail.com" style="color:#60a5fa;">amanusatekeba@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      Built by Amanuel Tekeba &middot; Mind &amp; Mechanism Studio
+    </footer>
+  </div>
+</body>
+</html>

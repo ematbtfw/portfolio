@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Advisory — Modern 1-Page Business Website Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block; background: rgba(56,189,248,0.12); color: var(--accent);
+      padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #0f172a;
+      padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none;
+    }
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 10px; cursor: pointer;
+    }
+    summary { font-weight: 600; }
+    details p { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
+    footer {
+      text-align: center; padding: 36px 0; color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">Northstar Advisory</div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#faq">FAQ</a>
+        <a href="../../index.html">&larr; Portfolio</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">Demo: $0/Month Hosted Business Landing Page</div>
+      <h1>Financial Clarity for Growing Service Businesses</h1>
+      <p>We help founders streamline cash flow, automate weekly reporting, and scale profitably without hiring a full-time CFO.</p>
+      <a href="#services" class="btn">Explore Services</a>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Core Services</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Cash Flow Forecasting</h3>
+          <p>13-week rolling cash visibility so you never get surprised by payroll, taxes, or vendor bills.</p>
+        </div>
+        <div class="card">
+          <h3>Automated KPI Reporting</h3>
+          <p>Weekly executive scorecards delivered automatically from your existing spreadsheets and invoices.</p>
+        </div>
+        <div class="card">
+          <h3>Margin Optimization</h3>
+          <p>Identify your most profitable clients and trim silent overhead eating into your net profit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How fast can we get started?</summary>
+        <p>Onboarding takes 48 hours. Your first weekly dashboard is live within 5 business days.</p>
+      </details>
+      <details>
+        <summary>Do we need expensive new software?</summary>
+        <p>No. We plug directly into your existing CSV exports, Google Sheets, or accounting tools.</p>
+      </details>
+    </section>
+
+    <footer>
+      Demo site built with zero monthly hosting fees. <a href="../../index.html" style="color:var(--accent)">Return to Portfolio</a>
+    </footer>
+  </div>
+</body>
+</html>
