@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClientPulse — Automated Monthly Report Deck Demo</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --border: #232d4b;
+      --text: #e8eefc;
+      --muted: #8f9bb8;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.35rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 8px; font-size: 0.88rem; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); font-weight: 600; color: #fff; }
+    button:hover { opacity: 0.92; }
+    .slide {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px; margin-bottom: 20px;
+    }
+    .slide-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .slide-num {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); font-weight: 700;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+    }
+    .kpi {
+      background: #0f1629; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
+    .kpi-delta { font-size: 0.82rem; color: var(--green); margin-top: 4px; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; }
+    .bar-track { background: #1c2541; height: 11px; border-radius: 99px; overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, var(--accent), #60a5fa); height: 100%; border-radius: 99px; }
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .cols-2 { grid-template-columns: 1fr; } }
+    ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+    @media print {
+      body { background: #fff; color: #111827; padding: 0; }
+      .toolbar { display: none; }
+      .slide {
+        background: #fff; border: 1px solid #d1d5db; page-break-after: always;
+        color: #111827;
+      }
+      .kpi { background: #f9fafb; border-color: #e5e7eb; }
+      .kpi-label, ul { color: #4b5563; }
+      li strong { color: #111827; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div>
+        <h1>ClientPulse — Automated Monthly Report Deck</h1>
+        <div class="subtitle">Turns CSV / Google Sheets / Ads exports into an executive client deck in 1 click ($0/mo SaaS fee)</div>
+      </div>
+      <div class="controls">
+        <select id="clientSelect">
+          <option value="dental">Client: Apex Dental Group (Ads + SEO)</option>
+          <option value="ecom">Client: Nordic Skincare (Shopify + Meta)</option>
+          <option value="b2b">Client: Peak Logistics (LinkedIn + Search)</option>
+        </select>
+        <button class="primary" onclick="window.print()">Export / Print PDF Deck</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-num">Slide 01 &middot; Executive Summary</div>
+          <h2 id="clientTitle">Apex Dental Group — Monthly Growth Report</h2>
+        </div>
+        <div class="subtitle" id="periodLabel">Reporting Period: Last 30 Days</div>
+      </div>
+      <div class="kpis" id="kpiGrid"></div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-num">Slide 02 &middot; Channel Attribution</div>
+          <h2>Qualified Pipeline &amp; Spend Breakdown</h2>
+        </div>
+        <div class="subtitle">Auto-calculated from exported campaign data</div>
+      </div>
+      <div id="channelBars"></div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-num">Slide 03 &middot; Insights &amp; Next Month Plan</div>
+          <h2>Automated Takeaways &amp; Action Items</h2>
+        </div>
+        <div class="subtitle">Generated directly from KPI deltas</div>
+      </div>
+      <div class="cols-2">
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:10px; color:var(--green);">What Worked This Month</h3>
+          <ul id="winsList"></ul>
+        </div>
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:10px; color:var(--amber);">Next 30-Day Priorities</h3>
+          <ul id="nextList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      dental: {
+        title: "Apex Dental Group — Monthly Growth Report",
+        period: "Reporting Period: November 2026",
+        kpis: [
+          { label: "Ad Spend", val: "$6,400", delta: "On budget (99% pacing)" },
+          { label: "Booked Consults", val: "148", delta: "+24% vs prior month" },
+          { label: "Cost Per Lead", val: "$43.24", delta: "-18% MoM efficiency gain" },
+          { label: "Est. Pipeline Value", val: "$59,200", delta: "9.25x gross ROI" }
+        ],
+        channels: [
+          { name: "Google Search (High Intent)", value: "$34,800", pct: 59 },
+          { name: "Local SEO & Maps Pack", value: "$16,400", pct: 28 },
+          { name: "Meta Retargeting", value: "$8,000", pct: 13 }
+        ],
+        wins: [
+          "<strong>Implant & Invisalign campaigns</strong> drove 61% of total booked consults at $39 CPL.",
+          "<strong>Landing page speed fix</strong> lifted mobile form conversion from 4.8% to 6.9%.",
+          "<strong>Zero wasted spend</strong> after adding 42 negative search terms mid-month."
+        ],
+        next: [
+          "<strong>Shift +15% budget</strong> into top 2 zip codes showing < $35 acquisition cost.",
+          "<strong>Launch holiday whitening promo</strong> creative across Meta retargeting lists.",
+          "<strong>Add 2-step SMS confirmation</strong> to raise consult show-up rate above 88%."
+        ]
+      },
+      ecom: {
+        title: "Nordic Skincare — DTC Monthly Report",
+        period: "Reporting Period: November 2026",
+        kpis: [
+          { label: "Blended Ad Spend", val: "$14,200", delta: "+10% scaled spend" },
+          { label: "Attributed Revenue", val: "$62,480", delta: "+31% vs prior month" },
+          { label: "Blended MER / ROAS", val: "4.40x", delta: "+0.65x vs target" },
+          { label: "Average Order Value", val: "$89.50", delta: "+$11 bundle lift" }
+        ],
+        channels: [
+          { name: "Meta Advantage+ Shopping", value: "$36,100", pct: 58 },
+          { name: "Klaviyo Email & SMS Flows", value: "$17,400", pct: 28 },
+          { name: "Google Brand & PMax", value: "$8,980", pct: 14 }
+        ],
+        wins: [
+          "<strong>3-step winter hydration bundle</strong> pushed AOV up by $11 across new buyers.",
+          "<strong>Post-purchase Klaviyo flow</strong> contributed 28% of revenue with zero extra ad cost.",
+          "<strong>UGC hook variation B</strong> beat static ads on CTR by 2.1x."
+        ],
+        next: [
+          "<strong>Refresh 4 winning UGC hooks</strong> ahead of Q1 CPM changes.",
+          "<strong>Test free-gift threshold at $95</strong> to push AOV past $96.",
+          "<strong>Pause 3 underperforming broad ad sets</strong> below 2.2x 7-day ROAS."
+        ]
+      },
+      b2b: {
+        title: "Peak Logistics — B2B Demand Report",
+        period: "Reporting Period: November 2026",
+        kpis: [
+          { label: "Monthly Spend", val: "$9,800", delta: "Within $10k cap" },
+          { label: "Qualified RFPs", val: "34", delta: "+26% MoM pipeline" },
+          { label: "Cost Per SQL", val: "$288", delta: "-14% vs Q3 average" },
+          { label: "Weighted Pipeline", val: "$218,000", delta: "22.2x pipeline coverage" }
+        ],
+        channels: [
+          { name: "Google Non-Brand Search", value: "$126,000", pct: 58 },
+          { name: "LinkedIn Thought-Leader Ads", value: "$64,000", pct: 29 },
+          { name: "Organic / Case Studies", value: "$28,000", pct: 13 }
+        ],
+        wins: [
+          "<strong>Cold-chain freight keywords</strong> converted 19 enterprise RFPs at $240 SQL cost.",
+          "<strong>Freight ROI calculator</strong> captured 11 inbound leads directly from LinkedIn traffic.",
+          "<strong>Form routing automation</strong> cut sales follow-up response time under 8 minutes."
+        ],
+        next: [
+          "<strong>Expand exact-match search ads</strong> to Midwest & Texas fulfillment hubs.",
+          "<strong>Turn 2 closed Q4 case studies</strong> into LinkedIn document ads.",
+          "<strong>Audit CRM lead stages</strong> to attribute multi-touch enterprise deals cleanly."
+        ]
+      }
+    };
+
+    const select = document.getElementById("clientSelect");
+    function render(key) {
+      const d = DATA[key];
+      document.getElementById("clientTitle").textContent = d.title;
+      document.getElementById("periodLabel").textContent = d.period;
+      document.getElementById("kpiGrid").innerHTML = d.kpis.map(k => `
+        <div class="kpi">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-delta">${k.delta}</div>
+        </div>
+      `).join("");
+      document.getElementById("channelBars").innerHTML = d.channels.map(c => `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${c.name}</span><strong>${c.value} (${c.pct}%)</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%"></div></div>
+        </div>
+      `).join("");
+      document.getElementById("winsList").innerHTML = d.wins.map(w => `<li>${w}</li>`).join("");
+      document.getElementById("nextList").innerHTML = d.next.map(n => `<li>${n}</li>`).join("");
+    }
+    select.addEventListener("change", () => render(select.value));
+    render("dental");
+  </script>
+</body>
+</html>

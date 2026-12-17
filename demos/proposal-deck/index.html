@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloseFast — Call-to-Proposal Deck Builder Demo</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --border: #232d4b;
+      --text: #e8eefc;
+      --muted: #8f9bb8;
+      --accent: #38bdf8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.35rem; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; }
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, textarea, select {
+      width: 100%; background: #0d1426; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .btn {
+      display: inline-block; width: 100%; margin-top: 14px; padding: 11px 16px;
+      background: var(--accent); color: #0b1020; border: none; border-radius: 9px;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .deck-slide {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block; background: rgba(56,189,248,0.12); color: var(--accent);
+      padding: 4px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .deck-slide h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+    .step {
+      background: #0d1426; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .step strong { display: block; color: var(--accent); font-size: 0.82rem; margin-bottom: 4px; }
+    .price-box {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: #0d1426; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 14px;
+    }
+    .price-num { font-size: 1.7rem; font-weight: 800; color: var(--green); }
+    @media print {
+      body { background: #fff; color: #111827; padding: 0; }
+      header, .input-panel { display: none; }
+      .layout { display: block; }
+      .deck-slide { background: #fff; border: 1px solid #d1d5db; color: #111827; page-break-inside: avoid; }
+      .step, .price-box { background: #f9fafb; border-color: #e5e7eb; }
+      .muted { color: #4b5563; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>CloseFast — Call-Notes-to-Proposal Deck Builder</h1>
+        <div class="subtitle">Turns sales call notes + scope into a client-ready interactive or PDF proposal in seconds</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="panel input-panel">
+        <h3 style="font-size:1rem;">Call Summary Inputs</h3>
+        <label for="preset">Quick Industry Preset</label>
+        <select id="preset">
+          <option value="agency">Marketing Agency (Reporting Automation)</option>
+          <option value="cfo">Bookkeeping / Fractional CFO (KPI Setup)</option>
+          <option value="web">SaaS / Service Brand (Landing + Calculator)</option>
+        </select>
+
+        <label for="clientName">Prospect Company</label>
+        <input id="clientName" type="text" value="BrightLine Digital" />
+
+        <label for="painNotes">Sales Call Pain Points (from transcript)</label>
+        <textarea id="painNotes"></textarea>
+
+        <label for="deliverable">Proposed Solution</label>
+        <input id="deliverable" type="text" />
+
+        <label for="price">Fixed Package Price ($)</label>
+        <input id="price" type="text" />
+
+        <label for="timeline">Delivery Timeline</label>
+        <input id="timeline" type="text" />
+
+        <button class="btn" onclick="window.print()">Export / Print PDF Proposal</button>
+      </div>
+
+      <div>
+        <div class="deck-slide">
+          <div class="tag">Proposal Slide 01 &middot; Prepared Exclusively</div>
+          <h2 id="outTitle">Tailored Automation Proposal for BrightLine Digital</h2>
+          <p class="muted" id="outSubtitle"></p>
+        </div>
+
+        <div class="deck-slide">
+          <div class="tag">Proposal Slide 02 &middot; Diagnosed Gaps From Call</div>
+          <h2>Current Bottlenecks to Eliminate</h2>
+          <p class="muted" id="outPain" style="margin-top:8px;"></p>
+          <div class="roadmap">
+            <div class="step"><strong>Phase 1 &middot; Day 1</strong>Audit sample export, templates, and exact KPI rules.</div>
+            <div class="step"><strong>Phase 2 &middot; Day 2</strong>Build automated pipeline + branded visual deck/tool.</div>
+            <div class="step"><strong>Phase 3 &middot; Final</strong>Deliver turnkey file, QA test, and 5-min team loom guide.</div>
+          </div>
+        </div>
+
+        <div class="deck-slide">
+          <div class="tag">Proposal Slide 03 &middot; Scope &amp; Investment</div>
+          <h2 id="outScope">Turnkey Automated Monthly Client Report Deck</h2>
+          <div class="price-box">
+            <div>
+              <div style="font-weight:700;">One-Time Fixed Implementation</div>
+              <div class="muted" id="outMeta">$0 recurring software markup &middot; Full source ownership</div>
+            </div>
+            <div class="price-num" id="outPrice">$250</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      agency: {
+        client: "BrightLine Digital",
+        pain: "Team currently spends 25+ hours every first week of the month copying Google Ads, Meta, and GA4 CSV metrics into client slides, delaying account manager follow-ups.",
+        deliverable: "Automated Monthly Client Report Deck Generator ($0/mo Hosting)",
+        price: "$250",
+        timeline: "48 Hours"
+      },
+      cfo: {
+        client: "Summit Fractional CFO",
+        pain: "Monthly P&L and cashflow spreadsheets overwhelm non-finance founders. Need a branded executive KPI summary deck generated automatically from Xero/QuickBooks CSV exports.",
+        deliverable: "Executive Cashflow & Monthly KPI Deck System",
+        price: "$300",
+        timeline: "72 Hours"
+      },
+      web: {
+        client: "Harbor Point Advisory",
+        pain: "Static contact form leaks high-intent visitors who leave before requesting pricing. Needs a fast interactive ROI & quote page with instant proposal export.",
+        deliverable: "Fast 1-Page Lead Funnel + Interactive Quote Deck",
+        price: "$220",
+        timeline: "72 Hours"
+      }
+    };
+
+    const el = id => document.getElementById(id);
+    function sync() {
+      const c = el("clientName").value || "Your Team";
+      const t = el("timeline").value || "48 Hours";
+      el("outTitle").textContent = `Tailored Implementation Proposal for ${c}`;
+      el("outSubtitle").textContent = `Prepared to remove manual bottlenecks and launch in ${t} with $0 monthly platform lock-in.`;
+      el("outPain").textContent = el("painNotes").value;
+      el("outScope").textContent = el("deliverable").value;
+      el("outPrice").textContent = el("price").value;
+      el("outMeta").textContent = `Delivery in ${t} · $0 recurring SaaS markup · Complete handover`;
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      el("clientName").value = p.client;
+      el("painNotes").value = p.pain;
+      el("deliverable").value = p.deliverable;
+      el("price").value = p.price;
+      el("timeline").value = p.timeline;
+      sync();
+    }
+
+    el("preset").addEventListener("change", () => loadPreset(el("preset").value));
+    ["clientName", "painNotes", "deliverable", "price", "timeline"].forEach(id =>
+      el(id).addEventListener("input", sync)
+    );
+    loadPreset("agency");
+  </script>
+</body>
+</html>
